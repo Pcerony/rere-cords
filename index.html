@@ -76,6 +76,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=35">
+    <link rel="stylesheet" href="cover.css?v=2">
     <!-- Three.js & OrbitControls for 3D White Model Campus Map -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -141,7 +142,7 @@
         <section id="hero">
             <div class="hero-overlay"></div>
             <div class="hero-container">
-                <div class="hero-brand-card reveal-on-scroll">
+                <div class="hero-brand-card" data-cover-slide>
                     <div class="sdg-badge">
                         <span class="badge-icon">SDG12</span>
                         <span class="badge-text" data-i18n="sdg-badge-text">负责任消费和生产</span>
@@ -149,9 +150,19 @@
                     <h1 class="hero-title">RERE-CORDS</h1>
                     <p class="hero-subtitle" data-i18n="hero-subtitle">废旧黑胶唱片再利用与可持续设计展</p>
                     
-                    <p class="hero-description" data-i18n="hero-description">
-                        面向九州大学艺术工学部与艺术工学府学生征集作品。欢迎使用活动提供的废旧唱片作为素材进行创作。
-                    </p>
+                    <p class="hero-description" data-i18n="time-step3">2026年11月22日 - 11月25日</p>
+                </div>
+                <div class="cover-story" data-cover-slide hidden>
+                    <img class="cover-concept-image" src="./素材/illustrations/web/concept-wide-accent-transparent-v3.png" alt="">
+                    <h2 data-i18n="title-concept">企划理念</h2>
+                    <p data-i18n="lead-concept">通过废旧黑胶唱片的实体再利用与设计重构，重新探讨资源循环与可持续设计。</p>
+                </div>
+                <div class="cover-story" data-cover-slide hidden>
+                    <h2 data-i18n="title-advisors">指导教师</h2>
+                    <div class="cover-advisors">
+                        <figure><img src="./素材/faculty-zhang-yanfang.jpg" alt=""><figcaption data-i18n="advisor-zhang-name">張 彦芳</figcaption></figure>
+                        <figure><img src="./素材/faculty-melanie-sarantou.jpg" alt=""><figcaption data-i18n="advisor-sarantou-name">Melanie Sarantou</figcaption></figure>
+                    </div>
                 </div>
             </div>
 
@@ -785,5 +796,6 @@
     <script src="submission-config.js?v=5"></script>
     <script src="translations.js?v=17"></script>
     <script src="app.js?v=41"></script>
+    <script src="cover.js?v=2"></script>
 </body>
 </html>
