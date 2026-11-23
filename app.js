@@ -1075,6 +1075,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Translate placeholders
+        document.dispatchEvent(new CustomEvent('rerecord:language', {
+            detail: { language: currentLang, english: key => i18nDict[key]?.en }
+        }));
+
         const placeholderElements = document.querySelectorAll('[data-i18n-placeholder]');
         placeholderElements.forEach(el => {
             const key = el.getAttribute('data-i18n-placeholder');
