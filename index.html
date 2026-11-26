@@ -146,6 +146,7 @@
         </section>
 
         <section class="section-band section-paper event-wall-section" aria-label="活動写真">
+            <div class="floating-bubbles" id="floating-bubbles" aria-hidden="true"></div>
             <div class="section-inner">
                 <div class="event-wall">
                     <button type="button" class="wall-item event-item--tall" data-full="assets/events/event-meditate.jpg" data-caption-ja="会場ボード前" data-caption-zh="展场白板前" data-caption-en="In Front of the Exhibition Board" aria-label="会場ボード前の写真を拡大表示">
@@ -417,6 +418,32 @@
                 document.querySelectorAll('.reveal, .wall-item').forEach((el) => observer.observe(el));
             } else {
                 document.querySelectorAll('.reveal, .wall-item').forEach((el) => el.classList.add('is-visible'));
+            }
+
+            const bubbleContainer = document.getElementById('floating-bubbles');
+            if (bubbleContainer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const bubbles = [
+                    'assets/bubbles/bubble-1.jpg',
+                    'assets/bubbles/bubble-2.jpg',
+                    'assets/bubbles/bubble-3.jpg',
+                    'assets/bubbles/bubble-4.jpg',
+                    'assets/bubbles/bubble-5.jpg',
+                    'assets/bubbles/bubble-6.jpg'
+                ];
+                let idx = 0;
+                const spawnBubble = () => {
+                    const imgEl = document.createElement('img');
+                    imgEl.src = bubbles[idx % bubbles.length];
+                    idx += 1;
+                    imgEl.className = 'floating-bubble';
+                    imgEl.style.left = (8 + Math.random() * 72) + '%';
+                    imgEl.style.top = (10 + Math.random() * 68) + '%';
+                    imgEl.style.transform = 'rotate(' + ((Math.random() - 0.5) * 10).toFixed(1) + 'deg)';
+                    bubbleContainer.appendChild(imgEl);
+                    imgEl.addEventListener('animationend', () => imgEl.remove(), { once: true });
+                };
+                spawnBubble();
+                setInterval(spawnBubble, 2200);
             }
         })();
     </script>

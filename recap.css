@@ -564,6 +564,53 @@ h2 {
     height: auto;
 }
 
+.event-wall-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.floating-bubble {
+    position: absolute;
+    width: clamp(7.5rem, 14vw, 12rem);
+    height: auto;
+    border-radius: 0.75rem;
+    mix-blend-mode: multiply;
+    filter: contrast(1.22) brightness(1.06);
+    opacity: 0;
+    animation: bubbleFloat 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        opacity: 0;
+        translate: 0 14px;
+        scale: 0.92;
+    }
+    18% {
+        opacity: 0.92;
+        translate: 0 0;
+        scale: 1;
+    }
+    78% {
+        opacity: 0.9;
+        translate: 0 -10px;
+        scale: 1;
+    }
+    100% {
+        opacity: 0;
+        translate: 0 -22px;
+        scale: 0.96;
+    }
+}
+
 .event-wall {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
