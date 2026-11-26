@@ -7,40 +7,326 @@
     <meta name="description" content="廃棄レコードから新しい作品をつくるRERE-CORDS。2026年作品展の記録と、2027年上半期のプロジェクト展のお知らせ。">
     <meta property="og:title" content="RERE-CORDS | 作品展の記録">
     <meta property="og:description" content="2026年作品展の記録と、2027年上半期のプロジェクト展のお知らせ。">
-    <meta property="og:image" content="https://rerecords.space/assets/exhibition-poster-2026.png">
+    <meta property="og:image" content="https://rerecords.space/assets/exhibition-square-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="RERE-CORDSのロゴとレコードを使った3点の出展作品">
     <meta property="og:url" content="https://rerecords.space/">
     <link rel="canonical" href="https://rerecords.space/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="recap.css">
 </head>
 <body>
-    <main>
-        <section class="recap" aria-labelledby="project-name">
-            <div class="recap-copy">
-                <h1 id="project-name">RERE-CORDS</h1>
-                <h2>2026年 作品展</h2>
-                <p class="date"><time datetime="2026-11-22">2026.11.22</time> – <time datetime="2026-11-25">2026.11.25</time></p>
-                <p>RERE-CORDSは、役目を終えたレコードを素材に、新しい作品をつくるプロジェクトです。初回の作品展では、レコードをオブジェや、音・光・動きを使った作品へと作り変えた試みを紹介しました。</p>
-                <p>作品を出展してくださった皆さま、ご来場いただいた皆さま、開催を支えてくださった皆さま、ありがとうございました。</p>
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="./" class="brand">RERE-CORDS</a>
+            <div class="header-right">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn is-active" data-lang="ja">JA</button>
+                    <button type="button" class="lang-btn" data-lang="zh">中</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
             </div>
-            <figure>
-                <img src="assets/exhibition-poster-2026.png" width="1054" height="1492" alt="RERE-CORDS 2026年作品展のポスター">
-                <figcaption>2026年作品展ポスター</figcaption>
-            </figure>
+        </div>
+    </header>
+
+    <section class="hero-cover" aria-labelledby="project-name">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-status" data-i18n="hero-status">2026年作品展は終了しました</p>
+            <h1 id="project-name">RERE-CORDS</h1>
+            <p class="hero-lead" data-i18n="hero-lead">役目を終えたアナログレコードを素材に、新しい作品を生み出すプロジェクト。2026年11月の初回作品展の記録と、次回プロジェクト展のお知らせを掲載しています。</p>
+            <div class="hero-actions">
+                <a href="archive-2026.html" class="hero-archive-btn" data-i18n="hero-cta">2026年作品展アーカイブを見る</a>
+                <span class="hero-dates" data-i18n="hero-dates"><time datetime="2026-11-23">2026.11.23</time> – <time datetime="2026-11-25">2026.11.25</time> · 九州大学 大橋キャンパス</span>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="section-band section-paper photo-wall-section" aria-label="出展作品の一部">
+            <div class="section-inner">
+                <div class="photo-wall">
+                <button type="button" class="wall-item wall-item--feature" data-full="assets/works/lamp.jpg" data-caption-ja="赤いレコードランプ" data-caption-zh="红色唱片灯" data-caption-en="Red Vinyl Lamp" aria-label="赤いレコードランプを拡大表示">
+                    <img src="assets/works/lamp.jpg" loading="lazy" alt="赤いレコードを使ったランプ作品">
+                </button>
+                <button type="button" class="wall-item wall-item--wide" data-full="assets/works/interaction.jpg" data-caption-ja="インタラクティブ作品「ふくおかの足音」" data-caption-zh="交互装置「福冈的脚步声」" data-caption-en="Interactive Installation: Footsteps of Fukuoka" aria-label="ふくおかの足音を拡大表示">
+                    <img src="assets/works/interaction.jpg" loading="lazy" alt="インタラクティブ作品「ふくおかの足音」">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/glasses.jpg" data-caption-ja="レコード眼鏡" data-caption-zh="黑胶眼镜" data-caption-en="Vinyl Glasses" aria-label="レコード眼鏡を拡大表示">
+                    <img src="assets/works/glasses.jpg" loading="lazy" alt="レコードを加工した眼鏡作品">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/pointer.jpg" data-caption-ja="赤盤と手" data-caption-zh="白手指与红盘" data-caption-en="Red Vinyl & Hand" aria-label="赤盤と手を拡大表示">
+                    <img src="assets/works/pointer.jpg" loading="lazy" alt="赤いレコード盤と指先の作品">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/iris.jpg" data-caption-ja="虹彩の記録" data-caption-zh="虹膜系列作品" data-caption-en="Iris Records" aria-label="虹彩の記録を拡大表示">
+                    <img src="assets/works/iris.jpg" loading="lazy" alt="3点の虹彩モチーフ作品">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/dolphins.jpg" data-caption-ja="青いイルカのレコード" data-caption-zh="蓝色海豚唱片" data-caption-en="Blue Dolphin Record" aria-label="青いイルカのレコードを拡大表示">
+                    <img src="assets/works/dolphins.jpg" loading="lazy" alt="青いイルカのモチーフを使ったレコード作品">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/tree.jpg" data-caption-ja="レコードツリー" data-caption-zh="黑胶圣诞树" data-caption-en="Vinyl Tree" aria-label="レコードツリーを拡大表示">
+                    <img src="assets/works/tree.jpg" loading="lazy" alt="レコードを重ねたツリー作品">
+                </button>
+                <button type="button" class="wall-item" data-full="assets/works/ufo.jpg" data-caption-ja="UFO" data-caption-zh="UFO" data-caption-en="UFO" aria-label="UFOを拡大表示">
+                    <img src="assets/works/ufo.jpg" loading="lazy" alt="レコードを使ったUFO作品">
+                </button>
+                </div>
+                <div class="online-gallery-notice reveal">
+                    <svg class="construction-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2.2"/>
+                        <path d="M9 5h6"/>
+                        <path d="M12 7.5v5.5"/>
+                        <path d="M9 11l3-1.5 3 1.5"/>
+                        <path d="M10 13l-1.5 6"/>
+                        <path d="M14 13l1.5 6"/>
+                        <path d="M5 19h14"/>
+                    </svg>
+                    <span data-i18n="online-notice">オンライン展示館 準備中 — 公開をお楽しみに</span>
+                </div>
+            </div>
         </section>
-        <section class="next" aria-labelledby="next-exhibition">
-            <h2 id="next-exhibition">次回：プロジェクト展</h2>
-            <dl>
-                <div><dt>会期</dt><dd>2027年上半期を予定（詳細未定）</dd></div>
-                <div><dt>会場</dt><dd>九州大学 大橋キャンパス 1号館2階 公共展示スペース</dd></div>
-            </dl>
-            <p>今回の出展作品に加え、RERE-CORDSプロジェクト全体の紹介と、RERE-CORDSサロンの報告を予定しています。</p>
-            <p>展覧会に先立ち、第2期の作品募集を行う場合があります。募集を行う場合は、新たに集まった作品も展示します。第2期の作品募集はまだ始まっていません。募集の詳細は改めてお知らせします。</p>
+
+        <section class="section-band section-white recap-section" aria-labelledby="recap-heading">
+            <div class="section-inner recap">
+            <div class="recap-copy">
+                <h2 id="recap-heading" data-i18n="recap-heading">2026年 作品展</h2>
+                <dl class="exhibition-meta">
+                    <div>
+                        <dt data-i18n="label-dates">会期</dt>
+                        <dd><time datetime="2026-11-23">2026.11.23</time> – <time datetime="2026-11-25">2026.11.25</time></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="label-venue">会場</dt>
+                        <dd data-i18n="recap-venue">九州大学 大橋キャンパス 多次元デザイン実験棟 2階 201</dd>
+                    </div>
+                </dl>
+                <div class="recap-text">
+                    <p data-i18n="recap-p1">RERE-CORDSは、役目を終えたレコードを素材に、新しい作品をつくるプロジェクトです。初回の作品展では、レコードをオブジェや、音・光・動きを使った作品へと作り変えた試みを紹介しました。</p>
+                    <p data-i18n="recap-p2">作品を出展してくださった皆さま、ご来場いただいた皆さま、開催を支えてくださった皆さま、ありがとうございました。</p>
+                </div>
+            </div>
+
+            <figure class="hero-poster">
+                <button type="button" class="wall-item poster-blend" data-full="assets/exhibition-day2-b5.jpg" data-caption-ja="2026年作品展ポスター（展示風景）" data-caption-zh="2026年作品展海报（展陈全景）" data-caption-en="2026 Exhibition Poster" aria-label="2026年作品展ポスターを拡大表示">
+                    <img src="assets/exhibition-day2-b5.jpg" width="1019" height="1440" alt="RERE-CORDS作品展のポスター。長い展示台にレコードを使った作品が並ぶ。">
+                </button>
+            </figure>
+            </div>
+        </section>
+
+        <section class="section-band section-paper concept" aria-labelledby="concept-heading">
+            <div class="section-inner split-grid">
+                <div>
+                    <h2 id="concept-heading" data-i18n="concept-heading">廃棄レコードに、新しい文脈を。</h2>
+                    <img src="素材/illustrations/concept-wide-accent-transparent-v3.png" alt="" class="section-illustration" loading="lazy">
+                </div>
+                <p data-i18n="concept-body">役目を終えたアナログレコードの多くは塩化ビニル樹脂（PVC）で作られており、再生が難しい素材のひとつです。本プロジェクトは、SDGs目標12「つくる責任 つかう責任」を背景に、レコードを単なる廃棄物ではなく創作の素材として再定義する試みとして始まりました。</p>
+            </div>
+        </section>
+
+        <section class="section-band section-white next" aria-labelledby="next-exhibition">
+            <div class="section-inner split-grid">
+                <div>
+                    <h2 id="next-exhibition" data-i18n="next-heading">次回：プロジェクト展</h2>
+                    <img src="素材/illustrations/timeline-exhibition-transparent-v1.png" alt="" class="section-illustration" loading="lazy">
+                </div>
+                <div class="next-body">
+                    <dl class="exhibition-meta">
+                        <div>
+                            <dt data-i18n="label-dates">会期</dt>
+                            <dd data-i18n="next-dates">2027年上半期を予定（詳細未定）</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="label-venue">会場</dt>
+                            <dd data-i18n="next-venue">九州大学 大橋キャンパス 1号館2階 公共展示スペース</dd>
+                        </div>
+                    </dl>
+                    <p data-i18n="next-p1">今回の出展作品に加え、RERE-CORDSプロジェクト全体の紹介と、RERE-CORDSサロンの報告を予定しています。</p>
+                    <p class="note-muted" data-i18n="next-p2">展覧会に先立ち、第2期の作品募集を行う場合があります。募集を行う場合は、新たに集まった作品も展示します。第2期の作品募集はまだ始まっていません。募集の詳細は改めてお知らせします。</p>
+                </div>
+            </div>
         </section>
     </main>
-    <footer>
-        <a href="archive-2026.html">2026年作品展アーカイブ</a>
-        <a href="https://www.instagram.com/rerecords20262026/">Instagram</a>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-contact-block">
+                    <p class="footer-desc" data-i18n="footer-desc">廃棄アナログレコードの再利用によるサステナブルデザインプロジェクト</p>
+                    <div class="footer-contact-links">
+                        <a href="mailto:rerecords2026@gmail.com">rerecords2026@gmail.com</a>
+                        <a href="https://www.instagram.com/rerecords20262026/" target="_blank" rel="noopener noreferrer">Instagram (@rerecords20262026)</a>
+                        <a href="archive-2026.html" data-i18n="footer-archive">2026年作品展アーカイブ</a>
+                    </div>
+                </div>
+                <div class="footer-partners" aria-label="協力・共催">
+                    <img src="素材/logo1.png" alt="SoDesLab" class="partner-logo">
+                    <img src="素材/logo3.png" alt="DESIS-Q Societal Design Lab" class="partner-logo">
+                    <img src="素材/logo2.png" alt="AiGoki" class="partner-logo">
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-brand">RERE-CORDS — Kyushu University Ohashi Campus</span>
+            </div>
+        </div>
     </footer>
+
+    <dialog id="poster-lightbox" class="lightbox" aria-label="作品拡大表示">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" aria-label="閉じる">CLOSE ×</button>
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </div>
+    </dialog>
+
+    <script>
+        (function () {
+            const I18N = {
+                ja: {
+                    'nav-archive': '2026年アーカイブ →',
+                    'hero-status': '2026年作品展は終了しました',
+                    'hero-lead': '役目を終えたアナログレコードを素材に、新しい作品を生み出すプロジェクト。2026年11月の初回作品展の記録と、次回プロジェクト展のお知らせを掲載しています。',
+                    'hero-cta': '2026年作品展アーカイブを見る',
+                    'hero-dates': '2026.11.23 – 2026.11.25 · 九州大学 大橋キャンパス',
+                    'recap-heading': '2026年 作品展',
+                    'label-dates': '会期',
+                    'label-venue': '会場',
+                    'recap-venue': '九州大学 大橋キャンパス 多次元デザイン実験棟 2階 201',
+                    'recap-p1': 'RERE-CORDSは、役目を終えたレコードを素材に、新しい作品をつくるプロジェクトです。初回の作品展では、レコードをオブジェや、音・光・動きを使った作品へと作り変えた試みを紹介しました。',
+                    'recap-p2': '作品を出展してくださった皆さま、ご来場いただいた皆さま、開催を支えてくださった皆さま、ありがとうございました。',
+                    'concept-heading': '廃棄レコードに、新しい文脈を。',
+                    'concept-body': '役目を終えたアナログレコードの多くは塩化ビニル樹脂（PVC）で作られており、再生が難しい素材のひとつです。本プロジェクトは、SDGs目標12「つくる責任 つかう責任」を背景に、レコードを単なる廃棄物ではなく創作の素材として再定義する試みとして始まりました。',
+                    'next-heading': '次回：プロジェクト展',
+                    'next-dates': '2027年上半期を予定（詳細未定）',
+                    'next-venue': '九州大学 大橋キャンパス 1号館2階 公共展示スペース',
+                    'next-p1': '今回の出展作品に加え、RERE-CORDSプロジェクト全体の紹介と、RERE-CORDSサロンの報告を予定しています。',
+                    'next-p2': '展覧会に先立ち、第2期の作品募集を行う場合があります。募集を行う場合は、新たに集まった作品も展示します。第2期の作品募集はまだ始まっていません。募集の詳細は改めてお知らせします。',
+                    'footer-desc': '廃棄アナログレコードの再利用によるサステナブルデザインプロジェクト',
+                    'footer-archive': '2026年作品展アーカイブ',
+                    'online-notice': 'オンライン展示館 準備中 — 公開をお楽しみに'
+                },
+                zh: {
+                    'nav-archive': '2026年展览档案 →',
+                    'hero-status': '2026年作品展已圆满结束',
+                    'hero-lead': 'RERE-CORDS 是一个以废弃黑胶唱片为媒介进行再创作的可持续设计项目。本页记录了 2026 年 11 月首次作品展的成果，并预告下一阶段项目展的计划。',
+                    'hero-cta': '查看 2026 年作品展档案',
+                    'hero-dates': '2026.11.23 – 2026.11.25 · 九州大学 大桥校区',
+                    'recap-heading': '2026年 作品展回顾',
+                    'label-dates': '展期',
+                    'label-venue': '地点',
+                    'recap-venue': '九州大学 大桥校区 多维设计实验楼 2楼 201',
+                    'recap-p1': '在首次作品展中，我们展出了多件将废旧唱片转化为立体造型、光影装置、声音与交互体验的实验作品。',
+                    'recap-p2': '衷心感谢所有参展创作者、到场观众以及支持本次展览顺利举办的各位伙伴。',
+                    'concept-heading': '为废旧唱片赋予新的语境。',
+                    'concept-body': '绝大多数黑胶唱片由难以回收的聚氯乙烯（PVC）制成。本项目以联合国可持续发展目标 SDG 12「负责任消费和生产」为背景，尝试将唱片从废弃物重新定义为具有表现力的创作材料。',
+                    'next-heading': '下一阶段：项目展',
+                    'next-dates': '预计 2027 年上半年（具体日期待定）',
+                    'next-venue': '九州大学 大桥校区 1号馆2楼 公共展区',
+                    'next-p1': '除本次展出的作品外，届时还将呈现 RERE-CORDS 项目整体介绍及 RERE-CORDS 沙龙成果报告。',
+                    'next-p2': '项目展前可能会视情况启动第二期作品征集，新征集的作品也将一并展出。目前第二期征集尚未开放，具体安排将另行通知。',
+                    'footer-desc': '废旧黑胶唱片再利用与可持续设计项目',
+                    'footer-archive': '2026年作品展档案',
+                    'online-notice': '线上展馆筹备中 — 敬请期待'
+                },
+                en: {
+                    'nav-archive': '2026 Archive →',
+                    'hero-status': '2026 Exhibition Concluded',
+                    'hero-lead': 'RERE-CORDS reimagines discarded vinyl records as a medium for sustainable design. This page documents the November 2026 exhibition and previews the upcoming project showcase.',
+                    'hero-cta': 'View 2026 Exhibition Archive',
+                    'hero-dates': '2026.11.23 – 2026.11.25 · Kyushu University Ohashi Campus',
+                    'recap-heading': '2026 Exhibition Recap',
+                    'label-dates': 'Dates',
+                    'label-venue': 'Venue',
+                    'recap-venue': 'Studio 201, 2F, Multidimensional Building, Kyushu University Ohashi Campus',
+                    'recap-p1': 'Our inaugural exhibition presented experimental works transforming end-of-life vinyl records into sculptural objects, lighting, sound, and interactive installations.',
+                    'recap-p2': 'Thank you to all participating creators, visitors, and partners who made this exhibition possible.',
+                    'concept-heading': 'New Context for Discarded Vinyl.',
+                    'concept-body': 'Most analog records are pressed from PVC, a material that is difficult to recycle. Grounded in SDG Goal 12 (Responsible Consumption and Production), RERE-CORDS reframes discarded records not as waste, but as a creative medium.',
+                    'next-heading': 'Next: Project Exhibition',
+                    'next-dates': 'Tentatively First Half of 2027 (Dates TBA)',
+                    'next-venue': 'Public Exhibition Space, 2F, Building 1, Kyushu University Ohashi Campus',
+                    'next-p1': 'Alongside the works from this exhibition, the showcase will feature an overview of the RERE-CORDS project and reports from the RERE-CORDS Salon.',
+                    'next-p2': 'A second open call may be announced prior to the exhibition; if held, newly selected works will be shown together. The second call is not open yet.',
+                    'footer-desc': 'Sustainable Design Through Recycled Vinyl Records',
+                    'footer-archive': '2026 Exhibition Archive',
+                    'online-notice': 'Online Exhibition Coming Soon — Stay Tuned'
+                }
+            };
+
+            let currentLang = localStorage.getItem('rerecords-lang') || 'ja';
+            if (!I18N[currentLang]) currentLang = 'ja';
+
+            function applyLang(lang) {
+                currentLang = lang;
+                localStorage.setItem('rerecords-lang', lang);
+                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+                const dict = I18N[lang];
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                document.querySelectorAll('.lang-btn').forEach((btn) => {
+                    btn.classList.toggle('is-active', btn.dataset.lang === lang);
+                });
+            }
+
+            document.querySelectorAll('.lang-btn').forEach((btn) => {
+                btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+            });
+            applyLang(currentLang);
+
+            const header = document.getElementById('site-header');
+            let lastY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                if (y > 80 && y > lastY) {
+                    header.classList.add('is-hidden');
+                } else {
+                    header.classList.remove('is-hidden');
+                }
+                header.classList.toggle('is-scrolled', y > 320);
+                lastY = y;
+            }, { passive: true });
+
+            const dialog = document.getElementById('poster-lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const closeBtn = dialog.querySelector('.lightbox-close');
+
+            document.querySelectorAll('.wall-item').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const thumb = btn.querySelector('img');
+                    img.src = btn.dataset.full;
+                    img.alt = thumb ? thumb.alt : '';
+                    const capKey = 'caption' + currentLang.charAt(0).toUpperCase() + currentLang.slice(1);
+                    caption.textContent = btn.dataset[capKey] || btn.dataset.captionJa || '';
+                    dialog.showModal();
+                });
+            });
+
+            closeBtn.addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', (e) => {
+                if (e.target === dialog) dialog.close();
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                document.querySelectorAll('.reveal, .wall-item').forEach((el) => observer.observe(el));
+            } else {
+                document.querySelectorAll('.reveal, .wall-item').forEach((el) => el.classList.add('is-visible'));
+            }
+        })();
+    </script>
 </body>
 </html>
