@@ -331,6 +331,14 @@ a:hover {
     border-bottom: 1px solid var(--border);
 }
 
+.wall-thanks {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    margin: 0 0 1.5rem;
+}
+
 .photo-wall {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -626,7 +634,15 @@ h2 {
 
 /* Responsive */
 @media (max-width: 56rem) {
-    .photo-wall {
+    .wall-thanks {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    margin: 0 0 1.5rem;
+}
+
+.photo-wall {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: 13rem;
     }
@@ -653,7 +669,15 @@ h2 {
 }
 
 @media (max-width: 36rem) {
-    .photo-wall {
+    .wall-thanks {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    margin: 0 0 1.5rem;
+}
+
+.photo-wall {
         grid-template-columns: minmax(0, 1fr);
         grid-auto-rows: 15rem;
     }
