@@ -579,9 +579,30 @@ h2 {
 /* Concept & Next Exhibition */
 .split-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 4rem;
-    align-items: start;
+    align-items: center;
+}
+
+.split-grid--media-right {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.section-illustration {
+    display: block;
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+    margin: 0 auto;
+    opacity: 0.92;
+}
+
+.concept-lead {
+    margin-top: 1.5rem;
+}
+
+.next-body h2 {
+    margin-bottom: 1.75rem;
 }
 
 .split-grid p {
