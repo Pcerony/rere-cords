@@ -433,15 +433,25 @@
                     'assets/bubbles/bubble-5.jpg',
                     'assets/bubbles/bubble-6.jpg'
                 ];
+                const zones = [
+                    [6, 10], [38, 8], [68, 12],
+                    [10, 48], [42, 52], [66, 46]
+                ];
                 let idx = 0;
+                let zoneIdx = 0;
                 const spawnBubble = () => {
                     const imgEl = document.createElement('img');
                     imgEl.src = bubbles[idx % bubbles.length];
                     idx += 1;
+                    if (zoneIdx % zones.length === 0) {
+                        zones.sort(() => Math.random() - 0.5);
+                    }
+                    const [zx, zy] = zones[zoneIdx % zones.length];
+                    zoneIdx += 1;
                     imgEl.className = 'floating-bubble';
-                    imgEl.style.left = (8 + Math.random() * 72) + '%';
-                    imgEl.style.top = (10 + Math.random() * 68) + '%';
-                    imgEl.style.transform = 'rotate(' + ((Math.random() - 0.5) * 10).toFixed(1) + 'deg)';
+                    imgEl.style.left = (zx + (Math.random() - 0.5) * 8) + '%';
+                    imgEl.style.top = (zy + (Math.random() - 0.5) * 8) + '%';
+                    imgEl.style.transform = 'rotate(' + ((Math.random() - 0.5) * 8).toFixed(1) + 'deg)';
                     bubbleContainer.appendChild(imgEl);
                     imgEl.addEventListener('animationend', () => imgEl.remove(), { once: true });
                 };

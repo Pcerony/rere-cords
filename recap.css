@@ -579,11 +579,11 @@ h2 {
 
 .floating-bubble {
     position: absolute;
-    width: clamp(7.5rem, 14vw, 12rem);
+    width: clamp(8rem, 15vw, 13rem);
     height: auto;
-    border-radius: 0.75rem;
+    clip-path: ellipse(47% 45% at 50% 50%);
     mix-blend-mode: multiply;
-    filter: contrast(1.22) brightness(1.06);
+    filter: brightness(1.45) contrast(1.65) saturate(1.25);
     opacity: 0;
     animation: bubbleFloat 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
