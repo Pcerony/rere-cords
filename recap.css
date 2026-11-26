@@ -578,10 +578,11 @@ h2 {
 }
 
 .floating-bubble {
+    --bubble-width: clamp(8rem, 15vw, 13rem);
     position: absolute;
-    width: clamp(8rem, 15vw, 13rem);
+    left: clamp(0.5rem, var(--bubble-left), calc(100% - var(--bubble-width) - 0.5rem));
+    width: var(--bubble-width);
     height: auto;
-    clip-path: ellipse(47% 45% at 50% 50%);
     mix-blend-mode: multiply;
     filter: brightness(1.45) contrast(1.65) saturate(1.25);
     opacity: 0;

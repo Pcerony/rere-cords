@@ -25,3 +25,13 @@ test('original site remains reachable as a clearly marked archive', () => {
     assert.match(html, /作品募集・作品展は終了しました/);
     assert.match(html, /href="\.\/"/);
 });
+
+test('each floating comment uses its own responsive outline', () => {
+    const html = read('index.html');
+    for (let n = 1; n <= 6; n += 1) {
+        assert.match(html, new RegExp('<clipPath id="bubble-outline-' + n + '" clipPathUnits="objectBoundingBox">'));
+        assert.ok(existsSync(new URL('../assets/bubbles/bubble-traced-' + n + '.jpg', import.meta.url)));
+    }
+    assert.match(html, /imgEl\.style\.clipPath = .*#bubble-outline-/);
+    assert.doesNotMatch(read('recap.css'), /clip-path:\s*ellipse\(/);
+});
