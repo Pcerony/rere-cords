@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+
+test('root is a closed exhibition recap with a tentative next exhibition', () => {
+    const html = read('index.html');
+    assert.match(html, /2026\.11\.22.*2026\.11\.25/);
+    assert.match(html, /2027年上半期/);
+    assert.match(html, /1号館2階/);
+    assert.match(html, /RERE-CORDSサロン/);
+    assert.match(html, /第2期の作品募集はまだ始まっていません/);
+    assert.doesNotMatch(html, /href="[^"]*(registration|reservation|submission)/);
+    assert.match(html, /href="archive-2026.html"/);
+    const poster = html.match(/<img src="([^"]+)"/)[1];
+    assert.ok(existsSync(new URL('../' + poster, import.meta.url)));
+});
+
+test('original site remains reachable as a clearly marked archive', () => {
+    const html = read('archive-2026.html');
+    assert.match(html, /content="noindex, follow"/);
+    assert.match(html, /作品募集・作品展は終了しました/);
+    assert.match(html, /href="\.\/"/);
+});

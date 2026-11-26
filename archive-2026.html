@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="doc-title">RERE-CORDS | 廃棄レコードのサステナブルデザイン展示</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="RERE-CORDS, サステナブルデザイン, 九州大学大橋キャンパス, 廃棄レコード, アナログレコード, 再利用, オープンコール, SDG12, Sustainable Design, Vinyl Records">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f5f4f0">
+    <link rel="canonical" href="https://rerecords.space/archive-2026.html">
+    <link rel="sitemap" type="application/xml" href="https://rerecords.space/sitemap.xml">
+
+    <!-- Open Graph / Social Media Preview (Facebook, LINE, WeChat) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RERE-CORDS Project">
+    <meta property="og:title" content="RERE-CORDS | 廃棄アナログレコードのサステナブルデザイン展">
+    <meta property="og:description" content="九州大学芸術工学部・芸術工学府の学生を対象とした、廃棄レコードの再利用デザイン公募・成果展示プロジェクト。">
+    <meta property="og:url" content="https://rerecords.space/archive-2026.html">
+    <meta property="og:image" content="https://rerecords.space/素材/主视觉.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RERE-CORDS | 廃棄レコードのサステナブルデザイン展示">
+    <meta name="twitter:description" content="九州大学大橋キャンパスで開催される廃棄アナログレコードのサステナブルデザイン公募・展示プロジェクト。">
+    <meta name="twitter:image" content="https://rerecords.space/素材/主视觉.png">
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ExhibitionEvent",
+      "name": "RERE-CORDS 廃棄アナログレコードのサステナブルデザイン展",
+      "alternateName": "RERE-CORDS Sustainable Vinyl Design Exhibition",
+      "startDate": "2026-11-22T10:00:00+09:00",
+      "endDate": "2026-11-25T17:00:00+09:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "九州大学 大橋キャンパス 多次元棟 2階 スタジオ201",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "塩原4丁目9-1",
+          "addressLocality": "福岡市南区",
+          "addressRegion": "福岡県",
+          "postalCode": "815-8540",
+          "addressCountry": "JP"
+        }
+      },
+      "image": ["https://rerecords.space/素材/主视觉.png"],
+      "description": "廃棄アナログレコードの再利用によるサステナブルデザイン公募・成果展示プロジェクト。",
+      "organizer": {
+        "@type": "Organization",
+        "name": "RERE-CORDS 運営事務局",
+        "url": "https://rerecords.space/"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: EB Garamond & Alegreya Sans & Noto Serif SC/JP & Noto Sans SC/JP & Playfair Display & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=35">
+    <link rel="stylesheet" href="cover.css?v=2">
+    <!-- Three.js & OrbitControls for 3D White Model Campus Map -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="is-over-hero">
+        <div lang="ja" style="background:#242520;color:#fff;text-align:center;padding:.45rem 1rem;font-size:.85rem">
+            2026 アーカイブ｜作品募集・作品展は終了しました。 <a href="./" style="color:inherit;text-decoration:underline">最新情報へ</a>
+        </div>
+        <div class="header-container">
+            <div class="logo-group">
+                <a href="#" class="logo">
+                    <span class="logo-accent">RE</span>RE-CORDS
+                </a>
+            </div>
+
+            <div class="header-controls">
+                <div class="language-menu" id="language-menu">
+                    <button class="language-menu-trigger" id="language-menu-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu-list">
+                        <span class="language-current-flag" id="language-current-flag" aria-hidden="true">🇬🇧</span>
+                        <span class="language-current-name" id="language-current-name">English</span>
+                        <span class="language-menu-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="language-menu-popover" id="language-menu-popover" hidden>
+                        <div class="language-menu-list" id="language-menu-list" role="listbox" aria-label="Language">
+                            <button class="language-menu-option" type="button" role="option" data-language-option="en" aria-selected="true"><span class="language-option-flag" aria-hidden="true">🇬🇧</span><span>English</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="ja" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇯🇵</span><span>日本語</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="zh" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇨🇳</span><span>简体中文</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="zh-TW" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇹🇼</span><span>繁體中文</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="ko" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇰🇷</span><span>한국어</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="id" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="vi" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="th" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇹🇭</span><span>ไทย</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="bn" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇧🇩</span><span>বাংলা</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="ar" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇪🇬</span><span>العربية</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="fr" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇫🇷</span><span>Français</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="hi" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇮🇳</span><span>हिन्दी</span></button>
+                            <button class="language-menu-option" type="button" role="option" data-language-option="fi" aria-selected="false"><span class="language-option-flag" aria-hidden="true">🇫🇮</span><span>Suomi</span></button>
+                        </div>
+                    </div>
+                    <label class="visually-hidden" for="language-select">Language</label>
+                    <select id="language-select" class="language-select" aria-label="Language" hidden>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh">简体中文</option>
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="ko">한국어</option>
+                        <option value="id">Bahasa Indonesia</option>
+                        <option value="vi">Tiếng Việt</option>
+                        <option value="th">ไทย</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="ar">العربية</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="fi">Suomi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Full Opening Visual Cover) -->
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-container">
+                <div class="hero-brand-card" data-cover-slide>
+                    <div class="sdg-badge">
+                        <span class="badge-icon">SDG12</span>
+                        <span class="badge-text" data-i18n="sdg-badge-text">负责任消费和生产</span>
+                    </div>
+                    <h1 class="hero-title">RERE-CORDS</h1>
+                    <p class="hero-subtitle" data-i18n="hero-subtitle">废旧黑胶唱片再利用与可持续设计展</p>
+
+                    <p class="hero-description" data-i18n="time-step3">2026年11月22日 - 11月25日</p>
+                </div>
+                <div class="cover-story" data-cover-slide hidden>
+                    <img class="cover-concept-image" src="./素材/illustrations/web/concept-wide-accent-transparent-v3.png" alt="">
+                    <h2 data-i18n="title-concept">企划理念</h2>
+                    <p data-i18n="lead-concept">通过废旧黑胶唱片的实体再利用与设计重构，重新探讨资源循环与可持续设计。</p>
+                </div>
+                <div class="cover-story" data-cover-slide hidden>
+                    <h2 data-i18n="title-advisors">指导教师</h2>
+                    <div class="cover-advisors">
+                        <figure><img src="./素材/faculty-zhang-yanfang.jpg" alt=""><figcaption data-i18n="advisor-zhang-name">張 彦芳</figcaption></figure>
+                        <figure><img src="./素材/faculty-melanie-sarantou.jpg" alt=""><figcaption data-i18n="advisor-sarantou-name">Melanie Sarantou</figcaption></figure>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logos placed at the bottom of cover section -->
+            <div class="hero-partner-logos">
+                <div class="hero-logo-col hero-logo-left">
+                    <a href="https://desis-q.com" target="_blank" rel="noopener noreferrer" title="DESIS-Q Societal Design Lab (desis-q.com)" class="hero-logo-link">
+                        <img src="./素材/logo3.png" alt="DESIS-Q Societal Design Lab" class="footer-partner-logo logo-desis">
+                    </a>
+                </div>
+                <div class="hero-logo-col hero-logo-center">
+                    <a href="https://www.sodes.org/en/index.html" target="_blank" rel="noopener noreferrer" title="SoDesLab (sodes.org)" class="hero-logo-link">
+                        <img src="./素材/logo-dark.png" alt="SoDesLab" class="footer-partner-logo logo-sodeslab">
+                    </a>
+                </div>
+                <div class="hero-logo-col hero-logo-right">
+                    <img src="./素材/logo2.png" alt="AiGoki" class="footer-partner-logo logo-aigoki">
+                </div>
+            </div>
+        </section>
+
+        <nav id="participate-shortcuts" class="homepage-shortcuts" aria-label="参加 / Participate">
+            <div class="homepage-shortcut-grid">
+                <a class="page-shortcut" href="safety-tool-reservation.html"><span data-i18n="reservation-entry">预约安全道具</span><span aria-hidden="true">↗</span></a>
+                <a class="page-shortcut page-shortcut-registration" href="event-registration.html"><span data-i18n="submission-cta">填写作品报名表</span><span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+
+        <!-- Concept Section -->
+        <section id="concept">
+            <div class="section-container">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-concept">企划理念</h2>
+                    <p class="section-lead" data-i18n="lead-concept">通过废旧黑胶唱片的实体再利用与设计重构，重新探讨资源循环与可持续设计。</p>
+                </div>
+
+                <figure class="section-illustration section-illustration-wide reveal-on-scroll" aria-hidden="true">
+                    <img src="./素材/illustrations/web/concept-wide-accent-transparent-v3.png" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                </figure>
+
+                <div class="about-details-box reveal-on-scroll">
+                    <div class="about-text-content">
+                        <h3 data-i18n="details-title">材料循环与可持续设计</h3>
+                        <p data-i18n="details-text">
+                            黑胶唱片的主要成分为难降解的聚氯乙烯（PVC）。本项目通过废旧唱片的实体再利用与设计重构，重新讨论材料循环与负责任生产消费。
+                        </p>
+                        <div class="quick-stats">
+                            <div class="sdg-block">
+                                <div class="sdg-badge-column">
+                                    <span class="sdg-num">SDG 12</span>
+                                    <span class="sdg-label" data-i18n="stat-target">核心实践目标</span>
+                                </div>
+                                <p class="sdg-desc" data-i18n="stat-target-detail">SDG 12“负责任消费和生产”关注减少废弃物、高效使用资源与材料再利用。通过重新设计废旧唱片并思考它的生命周期，我们把这一目标转化为具体的设计实践。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Participant Pathways -->
+        <section id="pathways">
+            <div class="section-container pathways-container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="pathway-kicker" data-i18n="pathway-kicker">开始之前</span>
+                    <h2 class="section-title" id="pathway-heading" data-i18n="title-pathways">参与与制作流程</h2>
+                    <p class="section-lead" data-i18n="lead-pathways">从领取废旧唱片到制作实体作品，提交后即可参加成果展示会。</p>
+                </div>
+
+                <div class="pathway-selector reveal-on-scroll">
+                    <div class="pathway-panels">
+                        <div class="pathway-panel" id="pathway-panel-physical" role="region" aria-labelledby="pathway-heading" data-pathway-panel="physical">
+                            <div class="pathway-panel-intro">
+                                <p class="pathway-summary" data-i18n="pathway-physical-summary">将废旧唱片转化为可在线下展出的实体作品。适合产品、装置、服饰、平面或材料实验等方向。</p>
+                                <figure class="pathway-illustration" aria-hidden="true">
+                                    <img src="./素材/illustrations/web/pathway-physical-transparent-v1.png" alt="" width="800" height="600">
+                                </figure>
+                            </div>
+                            <dl class="pathway-facts">
+                                <div><dt data-i18n="pathway-record-label">唱片</dt><dd data-i18n="pathway-physical-record">需要领取活动唱片或自行准备废旧唱片，最多使用6张。</dd></div>
+                                <div><dt data-i18n="pathway-outcome-label">最终成果</dt><dd data-i18n="pathway-physical-outcome">一件安全、稳定并适合搬运与展示的实体作品。</dd></div>
+                                <div><dt data-i18n="pathway-submit-label">提交</dt><dd data-i18n="pathway-physical-submit">将写有作者名和邮箱的纸条随作品投入回收箱，再扫描二维码完成线上报名。</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Official Poster Section (Sticky Pinning Scroll Animation) -->
+        <section id="poster">
+            <div class="poster-sticky-track">
+                <div class="poster-sticky-sticky">
+                    <div class="section-container">
+                        <div class="section-header reveal-on-scroll">
+                            <h2 class="section-title" data-i18n="title-poster">如何获得实体唱片？</h2>
+                            <p class="section-lead" data-i18n="lead-poster">制作实体作品所需唱片，可从校园海报、集中领取盒获取或自行购买。</p>
+                        </div>
+
+                        <div class="poster-display-container reveal-on-scroll">
+                            <div class="poster-interactive-wrapper">
+                                <div class="poster-vinyl">
+                                    <div class="vinyl-grooves"></div>
+                                    <div class="vinyl-label">RERE-CORDS</div>
+                                </div>
+                                <div class="poster-frame">
+                                    <img src="./素材/新海报.jpg" alt="RERE-CORDS 宣传海报" class="poster-img" id="poster-image-element">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Three methods -->
+            <div class="record-methods-outer">
+                <div class="section-container">
+                    <div class="record-methods reveal-on-scroll">
+                        <div class="record-method-card">
+                            <span class="method-num">01</span>
+                            <div class="method-body">
+                                <figure class="method-illustration" aria-hidden="true">
+                                    <img src="./素材/illustrations/web/campus-poster-side-pickup-v2.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                                </figure>
+                                <h3 class="method-title" data-i18n="method1-title">从校园海报背面取下</h3>
+                                <p class="method-desc" data-i18n="method1-desc">在九州大学大桥校区内寻找张贴的 RERE-CORDS 活动海报，每张海报背面均附有一张废旧黑胶唱片，可直接取下带走。</p>
+                                <p class="method-note" data-i18n="method1-note1">* 若海报背面的唱片已被取走，请寻找其他位置的海报，或通过邮箱联系我们补充。</p>
+                            </div>
+                        </div>
+                        <div class="record-method-card">
+                            <span class="method-num">02</span>
+                            <div class="method-body">
+                                <figure class="method-illustration" aria-hidden="true">
+                                    <img src="./素材/illustrations/web/record-pickup-box-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                                </figure>
+                                <h3 class="method-title" data-i18n="method-pickup-title">到集中领取盒领取</h3>
+                                <p class="method-desc" data-i18n="method-pickup-desc">若海报背面的唱片不足，可前往九州大学大桥校区7号馆2楼 MEDIA STUDIO 房间前的集中领取盒。</p>
+                                <p class="method-note" data-i18n="method-pickup-note">* 请按实际创作需要领取，每件作品使用的唱片总数仍不得超过6张。</p>
+                            </div>
+                        </div>
+                        <div class="record-method-card record-method-card-purchase">
+                            <span class="method-num">03</span>
+                            <div class="method-body">
+                                <figure class="method-illustration" aria-hidden="true">
+                                    <img src="./素材/illustrations/web/secondhand-purchase-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                                </figure>
+                                <h3 class="method-title" data-i18n="method2-title">自费购买</h3>
+                                <p class="method-desc" data-i18n="method2-desc">您也可以自行前往二手唱片店或网络平台自费购买废旧黑胶唱片作为创作材料，费用由参与者自行承担。</p>
+                                <p class="method-note" data-i18n="method2-note1">* 请注意每件作品的用料上限仍为 6 张。</p>
+                                <p class="method-note" data-i18n="method2-note2">* 我们在海报后放置的都是 EP 尺寸的唱片，如果您选择自费购买，可以选择 LP 尺寸。</p>
+                            </div>
+                        </div>
+                        <div class="methods-shared-policy">
+                            <p class="method-note method-policy-note" data-i18n="method1-purpose-note">※ 实体唱片只可为与参与本项目直接相关的目的领取。严禁为个人使用而领取实体唱片。</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive 2.5D Campus Map -->
+                    <div class="campus-map-section" id="campus-map-section">
+                        <div class="campus-map-header reveal-on-scroll">
+                            <h3 class="campus-map-title" data-i18n="map-title">唱片领取点地图</h3>
+                        </div>
+
+                        <div class="campus-map-tool reveal-on-scroll">
+                            <div class="campus-map-stage" aria-label="Campus map">
+                                <div class="campus-3d-viewport" id="campus-3d-viewport" role="img" aria-label="Campus map">
+                                    <div class="map-loading-indicator" id="map-loading-indicator">
+                                        <div class="map-spinner"></div>
+                                        <span data-i18n="map-loading">加载 3D 校园白模中...</span>
+                                    </div>
+                                </div>
+                                <div class="map-photo-panel" id="map-photo-panel" hidden aria-label="Selected location photo">
+                                    <div class="map-photo-grid" id="map-photo-grid"></div>
+                                </div>
+                            </div>
+                            <div class="map-navigation-row">
+                                <aside class="map-location-index" id="map-location-index" aria-label="Campus locations">
+                                    <nav class="map-location-list" id="map-nav-pills" aria-label="Campus locations">
+                                        <button class="map-location-button map-location-button-overview active" type="button" data-location="all" aria-pressed="true">
+                                            <span class="map-location-number" aria-hidden="true">00</span>
+                                            <span data-i18n="loc-all">全景 (All)</span>
+                                        </button>
+                                        <button class="map-location-button map-location-button-hub" type="button" data-location="bldg-7-hub" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">01</span>
+                                            <span data-i18n="loc-bldg7-hub">7号馆 2F (集中领取/工具/回收)</span>
+                                        </button>
+                                        <button class="map-location-button" type="button" data-location="bldg-1" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">02</span>
+                                            <span data-i18n="loc-bldg1">1号馆 2F 掲示板</span>
+                                        </button>
+                                        <button class="map-location-button" type="button" data-location="bldg-2" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">03</span>
+                                            <span data-i18n="loc-bldg2">2号馆 2F 掲示板</span>
+                                        </button>
+                                        <button class="map-location-button" type="button" data-location="bldg-5" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">04</span>
+                                            <span data-i18n="loc-bldg5">5号馆 1F 掲示板</span>
+                                        </button>
+                                        <button class="map-location-button" type="button" data-location="bldg-7-1f" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">05</span>
+                                            <span data-i18n="loc-bldg7-1f">7号馆 1F 掲示板</span>
+                                        </button>
+                                        <button class="map-location-button" type="button" data-location="library" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">06</span>
+                                            <span data-i18n="loc-library">图书馆 1F 掲示板</span>
+                                        </button>
+                                        <button class="map-location-button map-location-button-exhibit" type="button" data-location="bldg-8" aria-pressed="false">
+                                            <span class="map-location-number" aria-hidden="true">EX</span>
+                                            <span data-i18n="loc-bldg8">多次元 · 展览</span>
+                                        </button>
+                                    </nav>
+                                </aside>
+                                <div class="map-detail-surface" id="map-detail-panel" aria-live="polite">
+                                    <div class="map-detail-header">
+                                        <div class="detail-badge" id="map-detail-tag">🌐 校区全貌</div>
+                                        <h4 class="detail-title" id="map-detail-title">九州大学 大桥校区 (大橋キャンパス)</h4>
+                                    </div>
+                                    <p class="detail-desc" id="map-detail-desc">大桥校区内共设有 6 处海报张贴点与黑胶唱片领取点。7号馆 2 楼设有集中领取箱、安全工具免费借用处及作品回收箱；多次元设计实验栋 2 楼为 10 月成果展与沙龙会场。</p>
+                                    <div class="detail-meta">
+                                        <div class="meta-item"><strong data-i18n="map-meta-floor-label">具体楼层：</strong><span id="map-meta-floor">大桥校区全域</span></div>
+                                        <div class="meta-item"><strong data-i18n="map-meta-items-label">现场提供：</strong><span id="map-meta-items">宣传海报 · 实体EP唱片 · 安全指南腰封 · 集中发放点 · 工具借用</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements Section -->
+        <section id="requirements">
+            <div class="section-container">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-requirements">作品要求</h2>
+                    <p class="section-lead" data-i18n="lead-requirements">设计类别不限。制作实体作品须遵守材料与加工安全规则。</p>
+                </div>
+
+                <div class="req-grid reveal-on-scroll">
+
+                    <!-- Card 1: Category -->
+                    <div class="req-card">
+                        <figure class="req-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/design-categories-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="req-body">
+                            <h3 class="req-title" data-i18n="req-cat-title">设计类别</h3>
+                            <p class="req-desc" data-i18n="req-cat-text">类别不限。推荐方向：平面设计、产品设计、服务设计、时装。</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Record Limit -->
+                    <div class="req-card">
+                        <figure class="req-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/record-limit-six-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="req-body">
+                            <h3 class="req-title" data-i18n="req-limit-title">用料上限</h3>
+                            <p class="req-desc" data-i18n="req-limit-text">使用实体唱片的作品最多使用 <strong>6张</strong>。多余唱片无需归还。</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Processing -->
+                    <div class="req-card">
+                        <figure class="req-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/processing-techniques-clear-hands-v2.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="req-body">
+                            <h3 class="req-title" data-i18n="req-proc-title">加工方法</h3>
+                            <p class="req-desc" data-i18n="req-proc-text">可采用裁切、弯曲、拼接或与其他材料组合等方法，但必须遵守下方安全规范。涉及加热、打磨或电动工具时，仅可在获准并具备相应安全条件的场所进行。</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Submission -->
+                    <div class="req-card">
+                        <figure class="req-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/submission-collection-box-v2.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="req-body">
+                            <h3 class="req-title" data-i18n="req-sub-title">提交内容</h3>
+                            <p class="req-desc" data-i18n="req-sub-text">仅接收实体作品。作品附上写有作者名和邮箱的纸条，投入回收箱后填写线上报名表。图片和视频链接可选填。</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Keep-safe Notice -->
+                <div class="req-notice reveal-on-scroll" data-pathway-context="record-required">
+                    <div class="req-notice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 20h20L12 2Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+                            <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                            <circle cx="12" cy="17" r="0.8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p class="req-notice-text" data-i18n="req-notice-text">请妥善保管制作完成的实物作品，并在搬运前处理尖锐边缘和不稳定部件。产生的废料请按照地方自治体规定的处理方式妥善废弃。请于11月20日前投入7号馆2层 MEDIA STUDIO 房间前的回收箱。</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Safety Section -->
+        <section id="safety">
+            <div class="section-container safety-container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="safety-kicker" data-i18n="safety-kicker">制作前请阅读</span>
+                    <h2 class="section-title" data-i18n="title-safety">加工安全说明</h2>
+                    <p class="section-lead" data-i18n="lead-safety">废旧唱片通常以PVC为主要材料。裁切、加热、打磨、钻孔与粘接均可能产生伤害或有害暴露，请先评估方法、材料与场所是否安全。</p>
+                    <p class="pathway-context-note pathway-context-note-dark" data-i18n="pathway-safety-required-note">请在加工前完整阅读并遵守以下安全规定。</p>
+                </div>
+
+                <div class="safety-hazards reveal-on-scroll">
+                    <article class="safety-hazard">
+                        <figure class="safety-hazard-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/safety-sharp-edges-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <span class="safety-hazard-index">01</span>
+                        <h3 data-i18n="safety-cut-title">裁切与尖锐边缘</h3>
+                        <p data-i18n="safety-cut-text">唱片断面、刀具和飞散碎片可能造成割伤或眼部伤害。固定材料，使用适合PVC的工具，并佩戴护目镜；完成后打磨或包覆锐边。</p>
+                    </article>
+                    <article class="safety-hazard">
+                        <figure class="safety-hazard-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/safety-heat-ventilation-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <span class="safety-hazard-index">02</span>
+                        <h3 data-i18n="safety-heat-title">加热、烟气与烫伤</h3>
+                        <p data-i18n="safety-heat-text">PVC过热或燃烧会热分解产生氯化氢等有毒气体。严禁明火炙烤或高温干烧；唱片热弯曲仅许采用60°C~80°C温水低温软化法，需保持良好换气通风并佩戴防热手套防烫伤。</p>
+                    </article>
+                    <article class="safety-hazard">
+                        <figure class="safety-hazard-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/safety-tools-dust-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <span class="safety-hazard-index">03</span>
+                        <h3 data-i18n="safety-tool-title">工具、粉尘与用电</h3>
+                        <p data-i18n="safety-tool-text">钻孔、锯切和打磨可能产生粉尘、缠卷、飞溅、噪声或触电风险。打磨钻孔时务必佩戴防尘口罩与护目镜，粉尘不得随意吹散，需及时清理工作现场以防粉尘扩散吸入。</p>
+                    </article>
+                    <article class="safety-hazard">
+                        <figure class="safety-hazard-illustration" aria-hidden="true">
+                            <img src="./素材/illustrations/web/safety-adhesives-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                        </figure>
+                        <span class="safety-hazard-index">04</span>
+                        <h3 data-i18n="safety-chemical-title">胶黏剂与混合材料</h3>
+                        <p data-i18n="safety-chemical-text">胶黏剂、涂料和清洁剂可能易燃或具有刺激性。使用前阅读产品标签和安全数据，保持通风，远离热源，并确认其与PVC及其他材料相容。</p>
+                    </article>
+                </div>
+
+                <div class="safety-mandatory reveal-on-scroll">
+                    <div>
+                        <h3 data-i18n="safety-prohibited-title">禁止事项</h3>
+                        <p data-i18n="safety-prohibited-text">严禁燃烧唱片、明火炙烤、激光切割PVC（释放有毒氯气）及密闭空间加热。未受相应安全培训禁止使用电动工具；如参加者决定使用校内工坊，须自行办理预约并遵守设施规约，责任自负。</p>
+                    </div>
+                    <div>
+                        <h3 data-i18n="safety-stop-title">异常时立即停止</h3>
+                        <p data-i18n="safety-stop-text">如出现烟雾、强烈或刺激性气味、眼鼻喉刺激、头晕或设备异常，请立即停止操作、切断设备并离开现场，随后联系场所负责人；必要时寻求医疗帮助。</p>
+                    </div>
+                </div>
+
+                <a class="safety-reservation-link" href="safety-tool-reservation.html">
+                    <svg class="safety-reservation-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18M8 15l2.2 2.2L16 12" />
+                    </svg>
+                    <span class="safety-reservation-label" data-i18n="reservation-entry">预约安全道具</span>
+                    <svg class="safety-reservation-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline">
+            <div class="section-container">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-timeline">プロジェクトスケジュール</h2>
+                    <p class="section-lead" data-i18n="lead-timeline">从领取材料、制作与提交到线下成果展览。展览最后一天的交流沙龙可选参加。</p>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <!-- Line -->
+                    <div class="timeline-line"></div>
+
+                    <!-- Step 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content-card">
+                            <div class="timeline-copy">
+                                <div class="timeline-date-group">
+                                    <span class="timeline-date" data-i18n="time-step1-making">制作：2026年8月20日 - 11月20日</span>
+                                    <span class="timeline-date" data-i18n="time-step1-submission">提交：2026年11月1日 - 11月20日</span>
+                                </div>
+                                <h3 data-i18n="title-step1">领取材料、制作与提交</h3>
+                                <p data-i18n="text-step1">领取活动唱片或自行准备废旧唱片并开展制作。实体作品从11月1日起接受提交，最终截止时间为11月20日。</p>
+                            </div>
+                            <figure class="timeline-illustration" aria-hidden="true">
+                                <img src="./素材/illustrations/web/timeline-making-submit-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content-card">
+                            <div class="timeline-copy">
+                                <span class="timeline-date" data-i18n="time-step3">2026.11.22 - 11.25</span>
+                                <h3 data-i18n="title-step3">成果展示会</h3>
+                                <p data-i18n="text-step3">提交的实体作品将在九州大学大桥校区多次元楼 2F 成果展示会中公开展出。</p>
+                            </div>
+                            <figure class="timeline-illustration" aria-hidden="true">
+                                <img src="./素材/illustrations/web/timeline-exhibition-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Optional Salon -->
+                    <div class="timeline-optional reveal-on-scroll">
+                        <div class="timeline-optional-marker" aria-hidden="true"></div>
+                        <div class="timeline-optional-content">
+                            <div class="timeline-copy">
+                                <div class="timeline-optional-meta">
+                                    <span class="timeline-optional-badge" data-i18n="timeline-optional-badge">可选参加</span>
+                                    <span class="timeline-date" data-i18n="time-salon">2026年11月25日</span>
+                                </div>
+                                <h3 data-i18n="title-salon">交流沙龙</h3>
+                                <p data-i18n="text-salon">成果展最后一天面向参与者开展轻松的作品交流与经验分享。可选参加，不参加也不影响作品提交与展览。</p>
+                            </div>
+                            <figure class="timeline-illustration" aria-hidden="true">
+                                <img src="./素材/illustrations/web/timeline-salon-transparent-v1.png" alt="" width="720" height="540" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Participation and Submission Section -->
+        <section id="submission">
+            <div class="section-container">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-submission">提交作品</h2>
+                    <p class="section-lead" data-i18n="lead-submission">无需提前报名。将附有作者名和邮箱纸条的作品投入回收箱，再使用相同姓名和邮箱完成线上报名。</p>
+                </div>
+
+                <div class="submission-panel reveal-on-scroll">
+                    <div class="submission-period">
+                        <h3 data-i18n="apply-period-title">参与与提交时间</h3>
+                        <p data-i18n="apply-period-text"><span class="apply-date-highlight">2026年11月1日（星期日）至11月20日（星期五）</span>。期间请提交实体作品、作者信息纸条，并完成线上报名。</p>
+                    </div>
+                    <div class="submission-routes">
+                        <div class="submission-route" data-pathway-submission="physical">
+                            <div>
+                                <figure class="submission-illustration collection-box-photo">
+                                    <img src="./素材/地点/collection-box-20261102.jpg" alt="Work collection boxes outside MEDIA STUDIO, Building 7, 2F" width="1200" height="1600" loading="lazy" decoding="async">
+                                </figure>
+                                <h3 data-i18n="submission-physical-title">实体成品</h3>
+                                <p data-i18n="submission-physical-text">在纸条上填写姓名和邮箱，随作品投入7号馆2楼 MEDIA STUDIO 前的回收箱，再完成线上报名。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="submission-actions">
+                        <div class="submission-status">
+                            <span class="submission-status-label" data-i18n="submission-status-label">报名方式</span>
+                            <span class="submission-status-value" data-i18n="submission-status">线下提交作品后，填写线上报名表</span>
+                        </div>
+                        <div class="submission-links">
+                            <a id="submission-cta" class="submission-cta page-shortcut" href="event-registration.html"><span data-i18n="submission-cta">填写作品报名表</span><span aria-hidden="true">↗</span></a>
+                            <a id="submission-fallback" class="submission-fallback" data-i18n="submission-fallback" hidden>下载备用参与表</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculty Advisors -->
+        <section id="advisors">
+            <div class="section-container advisors-container">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-advisors">指导教师</h2>
+                    <p class="section-lead" data-i18n="lead-advisors">九州大学大学院艺术工学研究院战略设计部门</p>
+                </div>
+                <div class="advisor-list reveal-on-scroll">
+                    <article class="advisor-profile">
+                        <div class="advisor-portrait">
+                            <img src="./素材/faculty-zhang-yanfang.jpg" alt="ZHANG Yanfang" width="888" height="691" loading="lazy" decoding="async">
+                        </div>
+                        <div class="advisor-details">
+                            <h3><a class="advisor-name-link" href="https://www.sd.design.kyushu-u.ac.jp/faculty/zhang-yanfang/" target="_blank" rel="noopener noreferrer" data-i18n="advisor-zhang-name">張 彦芳</a></h3>
+                            <p class="advisor-role" data-i18n="advisor-zhang-role">准教授 · 通用设计、社会设计</p>
+                            <p class="advisor-bio" data-i18n="advisor-zhang-bio">以通用设计与社会设计为核心，围绕“不让任何人掉队”的理念开展研究与实践。长期通过 Design for SDGs 与 Global Goals Jam 等工作坊，连接政府、大学、企业、NPO 与社区，共同探索社会议题的设计解决方案。</p>
+                        </div>
+                    </article>
+                    <article class="advisor-profile">
+                        <div class="advisor-portrait">
+                            <img src="./素材/faculty-melanie-sarantou.jpg" alt="Melanie Sarantou" width="960" height="821" loading="lazy" decoding="async">
+                        </div>
+                        <div class="advisor-details">
+                            <h3><a class="advisor-name-link" href="https://www.sd.design.kyushu-u.ac.jp/en/faculty/sarantou-melanie/" target="_blank" rel="noopener noreferrer" data-i18n="advisor-sarantou-name">Melanie Sarantou</a></h3>
+                            <p class="advisor-role" data-i18n="advisor-sarantou-role">教授 · 战略设计、社会设计</p>
+                            <p class="advisor-bio" data-i18n="advisor-sarantou-bio">专注社会设计、转型设计与艺术研究方法，特别关注边缘化社区与不同文化语境中的设计实践。她同时担任芬兰拉普兰大学兼职教授，并在纳米比亚、芬兰、澳大利亚和日本开展跨地域研究。</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Section -->
+        <section id="venue">
+            <div class="section-container venue-wide">
+                <div class="section-header reveal-on-scroll">
+                    <h2 class="section-title" data-i18n="title-venue">成果展示会 開催情報</h2>
+                    <p class="section-lead" data-i18n="lead-venue">成果展示会は2026年11月22日から25日まで、九州大学大橋キャンパス 多次元棟 2階 スタジオ201で開催予定です。一般の方もご来場いただけます。</p>
+                </div>
+
+                <div class="venue-grid reveal-on-scroll">
+                    <!-- Map -->
+                    <div class="venue-map-wrapper">
+                        <iframe
+                            src="https://maps.google.com/maps?q=九州大学+大橋キャンパス+多次元棟&output=embed&z=17&hl=ja"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Kyushu University Ohashi Campus Map"
+                        ></iframe>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="venue-info">
+                        <div class="venue-address-block">
+                            <span class="venue-label" data-i18n="venue-address-label">地址</span>
+                            <p data-i18n="venue-address">九州大学大橋キャンパス 多次元棟 2階 スタジオ201｜〒815-8540 福岡県福岡市南区塩原4丁目9-1</p>
+                        </div>
+
+                        <div class="venue-transit-block">
+                            <span class="venue-label" data-i18n="venue-transit-label">公共交通</span>
+                            <ul class="venue-transit-list">
+                                <li class="venue-transit-item venue-transit-combined">
+                                    <div class="transit-sub">
+                                        <span class="transit-icon transit-nishitetsu" data-i18n="transit-badge-nishitetsu">西鉄</span>
+                                        <div>
+                                            <strong data-i18n="transit-nishitetsu-title">西鉄天神大牟田線</strong>
+                                            <p data-i18n="transit-nishitetsu-text">「大橋」駅より徒歩約5分</p>
+                                        </div>
+                                    </div>
+                                    <div class="transit-sub">
+                                        <span class="transit-icon transit-jr">JR</span>
+                                        <div>
+                                            <strong data-i18n="transit-jr-title">JR鹿児島本線</strong>
+                                            <p data-i18n="transit-jr-text">「竹下」駅より徒歩約10分</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="venue-transit-item">
+                                    <span class="transit-icon transit-bus" data-i18n="transit-badge-bus">バス</span>
+                                    <div>
+                                        <strong data-i18n="transit-bus-title">西鉄バス</strong>
+                                        <p data-i18n="transit-bus-text">「大橋駅前」バス停下車 徒歩約3分（西鉄天神大牟田線 大橋駅）</p>
+                                    </div>
+                                </li>
+                                <li class="venue-transit-item">
+                                    <span class="transit-icon transit-note" data-i18n="transit-badge-note">注</span>
+                                    <div>
+                                        <strong data-i18n="transit-note-title">駐車場について</strong>
+                                        <p data-i18n="transit-note-text">キャンパス内に来訪者用駐車場はございません。公共交通機関のご利用をお願いいたします。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>RERE-CORDS</h3>
+                <p data-i18n="footer-desc">废旧黑胶唱片再利用的可持续设计征集与成果展项目</p>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-label" data-i18n="footer-contact-label">如有任何疑问，欢迎随时联络我们</span>
+                        <a href="mailto:rerecords2026@gmail.com" class="footer-contact-value">rerecords2026@gmail.com</a>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-label" data-i18n="instagram-follow-label">获取最新消息：关注官方 Instagram</span>
+                        <details class="instagram-details">
+                            <summary class="instagram-toggle">
+                                <span class="footer-contact-value">
+                                    @rerecords20262026
+                                    <span class="instagram-toggle-icon" aria-hidden="true">↓</span>
+                                </span>
+                            </summary>
+                            <div class="instagram-qr-popover">
+                                <figure class="instagram-qr-wrapper">
+                                    <img src="./素材/instagram-qr.jpg" alt="Instagram QR Code @rerecords20262026" class="instagram-qr-img" width="300" height="300" loading="lazy">
+                                    <figcaption class="instagram-qr-caption" data-i18n="instagram-qr-hint">扫一扫关注 @rerecords20262026</figcaption>
+                                </figure>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="footer-partner-logos">
+                    <img src="./素材/logo1.png" alt="SoDesLab" class="footer-partner-logo logo-sodeslab">
+                    <img src="./素材/logo3.png" alt="DESIS-Q Societal Design Lab" class="footer-partner-logo logo-desis">
+                    <img src="./素材/logo2.png" alt="AiGoki" class="footer-partner-logo logo-aigoki">
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RERE-CORDS Project. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Poster Lightbox Modal -->
+    <div id="poster-lightbox" class="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <img src="./素材/新海报.jpg" alt="RERE-CORDS 宣传海报 全屏" class="lightbox-img">
+        </div>
+    </div>
+
+    <script src="campus-map-data.js?v=7"></script>
+    <script src="submission-config.js?v=5"></script>
+    <script src="translations.js?v=17"></script>
+    <script src="app.js?v=42"></script>
+    <script src="cover.js?v=3"></script>
+</body>
+</html>

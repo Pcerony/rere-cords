@@ -36,7 +36,7 @@ function mergeExtraTranslations(dictionary) {
 }
 
 test('registration dates agree across the homepage, form and production runbook', () => {
-    for (const file of ['app.js', 'translations.js', 'index.html', 'event-registration-copy.js', 'event-registration.html', 'scripts/update-registration-translations.mjs']) {
+    for (const file of ['app.js', 'translations.js', 'archive-2026.html', 'event-registration-copy.js', 'event-registration.html', 'scripts/update-registration-translations.mjs']) {
         assert.doesNotMatch(read(file), /10月1日|11月10日|October 1|November 10|10\. marraskuuta|1\. lokakuuta|10월 1일|11월 10일|1 Oktober|10 November|1\/10|10\/11|1er octobre|10 novembre|১ অক্টোবর|১০ নভেম্বর/, file);
     }
     assert.match(read('event-registration-copy.js'), /November 1 – November 20, 2026/);
@@ -58,7 +58,7 @@ test('submission config opens the official online registration route on November
 });
 
 test('homepage provides two prominent shortcuts below the hero and a full-size registration entry', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const shortcuts = html.split('class="homepage-shortcuts"')[1]?.split('</nav>')[0] || '';
     assert.match(shortcuts, /href="safety-tool-reservation.html"/);
     assert.match(shortcuts, /href="event-registration.html"/);
@@ -68,16 +68,16 @@ test('homepage provides two prominent shortcuts below the hero and a full-size r
 
 test('collection box photo is current on the homepage, location map and registration form', () => {
     const photo = 'collection-box-20261102.jpg';
-    assert.equal(read('index.html').split(photo).length - 1, 1);
-    assert.match(read('index.html'), /illustrations\/web\/submission-collection-box-v2\.png/);
-    assert.doesNotMatch(read('index.html'), /data-i18n="submission-physical-options"/);
+    assert.equal(read('archive-2026.html').split(photo).length - 1, 1);
+    assert.match(read('archive-2026.html'), /illustrations\/web\/submission-collection-box-v2\.png/);
+    assert.doesNotMatch(read('archive-2026.html'), /data-i18n="submission-physical-options"/);
     assert.ok(read('event-registration.html').includes(photo));
     assert.ok(read('app.js').includes(photo));
     assert.doesNotMatch(read('app.js'), /src: '\.\/素材\/地点\/b7-2f\.JPG'/);
 });
 
 test('homepage shortcuts form an edge-to-edge divided band and advisors follow submission', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const css = read('styles.css');
     assert.match(html, /class="homepage-shortcut-grid"/);
     assert.doesNotMatch(html, /class="section-container homepage-shortcut-grid"/);
@@ -90,7 +90,7 @@ test('homepage shortcuts form an edge-to-edge divided band and advisors follow s
 });
 
 test('homepage contains one active submission entry before the venue', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const submissionIndex = html.indexOf('id="submission"');
     const venueIndex = html.indexOf('id="venue"');
 
@@ -120,7 +120,7 @@ test('public search metadata uses the canonical custom domain and has crawl disc
 });
 
 test('submitting a work is the only participation step', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const submissionStart = html.indexOf('id="submission"');
     const submissionEnd = html.indexOf('</section>', submissionStart);
@@ -135,7 +135,7 @@ test('submitting a work is the only participation step', () => {
 });
 
 test('homepage offers a clear physical participant flow before record pickup', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const pathwaysIndex = html.indexOf('id="pathways"');
     const posterIndex = html.indexOf('id="poster"');
     const pathwaysEnd = html.indexOf('</section>', pathwaysIndex);
@@ -150,7 +150,7 @@ test('homepage offers a clear physical participant flow before record pickup', (
 });
 
 test('participant pathway structure is clean and shared with physical submission', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
 
     assert.equal((html.match(/data-pathway-submission=/g) || []).length, 1);
@@ -160,7 +160,7 @@ test('participant pathway structure is clean and shared with physical submission
 });
 
 test('concept statistics focus on SDG 12', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
 
     const conceptStart = html.indexOf('id="concept"');
@@ -174,7 +174,7 @@ test('concept statistics focus on SDG 12', () => {
 });
 
 test('homepage uses the confirmed 2026 collection period, handoff point, and exhibition room', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const config = read('submission-config.js');
 
@@ -188,7 +188,7 @@ test('homepage uses the confirmed 2026 collection period, handoff point, and exh
 });
 
 test('timeline ends with the November 22-25 exhibition and optional salon on November 25', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const timelineStart = html.indexOf('id="timeline"');
     const timelineEnd = html.indexOf('</section>', timelineStart);
@@ -205,7 +205,7 @@ test('timeline ends with the November 22-25 exhibition and optional salon on Nov
 });
 
 test('timeline keeps schedule dates readable and aligns the optional salon to the main axis', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const css = read('styles.css');
     const timelineStart = html.indexOf('id="timeline"');
     const timelineEnd = html.indexOf('</section>', timelineStart);
@@ -224,7 +224,7 @@ test('timeline keeps schedule dates readable and aligns the optional salon to th
 });
 
 test('submission requires a physical work, identifying slip and online registration', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const submissionStart = html.indexOf('id="submission"');
     const submissionEnd = html.indexOf('</section>', submissionStart);
@@ -239,7 +239,7 @@ test('submission requires a physical work, identifying slip and online registrat
 });
 
 test('records collected from posters are reserved for project participation', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
 
     assert.match(html, /data-i18n="method1-purpose-note"/);
@@ -252,7 +252,7 @@ test('records collected from posters are reserved for project participation', ()
 });
 
 test('record pickup methods include the MEDIA STUDIO collection point', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const methodsStart = html.indexOf('class="record-methods reveal-on-scroll"');
     const methodsEnd = html.indexOf('</section>', methodsStart);
@@ -269,7 +269,7 @@ test('record pickup methods include the MEDIA STUDIO collection point', () => {
 });
 
 test('every translated homepage key has all supported language values', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const dictionary = mergeExtraTranslations(parseTranslations(read('app.js')));
     const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((match) => match[1]);
     const languages = ['en', 'ja', 'zh', 'zh-TW', 'ko', 'id', 'vi', 'th', 'bn', 'ar', 'fr', 'hi', 'fi'];
@@ -284,7 +284,7 @@ test('every translated homepage key has all supported language values', () => {
 });
 
 test('homepage exposes a complete custom language menu and simplified participant flow', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const expectedOptions = {
         en: '🇬🇧', ja: '🇯🇵', zh: '🇨🇳', 'zh-TW': '🇹🇼', ko: '🇰🇷', id: '🇮🇩',
@@ -315,7 +315,7 @@ test('homepage exposes a complete custom language menu and simplified participan
 });
 
 test('homepage contains safety, advisor, and physical submission guidance', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const advisorStart = html.indexOf('id="advisors"');
     const zhangIndex = html.indexOf('張 彦芳', advisorStart);
     const sarantouIndex = html.indexOf('Melanie Sarantou', advisorStart);
@@ -357,7 +357,7 @@ test('language, submission, and motion foundations are present', () => {
 });
 
 test('new language and advisor surfaces reuse the editorial visual system', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const css = read('styles.css');
 
     assert.match(css, /\.language-menu-trigger\s*\{[^}]*border-radius:\s*0;/s);
@@ -387,7 +387,7 @@ test('new information sections use spacing and internal separators instead of de
 });
 
 test('processing safety section links to the multilingual tool reservation page', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const css = read('styles.css');
     const sectionStart = html.indexOf('id="safety"');
     const sectionEnd = html.indexOf('</section>', sectionStart);

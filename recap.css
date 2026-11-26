@@ -1,0 +1,60 @@
+:root {
+    color-scheme: light;
+    color: #22241f;
+    background: #f7f7f2;
+    font: 100%/1.8 system-ui, sans-serif;
+}
+
+body {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.recap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    align-items: center;
+    gap: 3rem;
+    padding: 2.75rem 0 2rem;
+}
+
+h1, h2 {
+    font-family: Georgia, "Yu Mincho", serif;
+    line-height: 1.2;
+    margin: 0;
+}
+
+h1 {
+    font-size: 4rem;
+    color: #304638;
+    overflow-wrap: anywhere;
+    margin-bottom: .55em;
+}
+
+h2 { font-size: 1.7rem; }
+p { max-width: 42rem; }
+.date { color: #52574e; margin: .55rem 0 1.25rem; }
+
+figure { margin: 0; justify-self: center; width: 100%; max-width: 22rem; }
+img { display: block; width: 100%; height: auto; }
+figcaption { font-size: .8rem; color: #52574e; margin-top: .35rem; }
+
+.next, footer {
+    border-top: 1px solid #bcc4b9;
+    padding: 1.65rem 0;
+}
+
+dl > div { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+
+footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; }
+a { color: #304638; text-underline-offset: .2em; }
+
+@media (max-width: 46rem) {
+    .recap { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1.75rem; }
+    h1 { font-size: 2.45rem; }
+    h2 { font-size: 1.45rem; }
+    figure { justify-self: start; max-width: 17rem; }
+}

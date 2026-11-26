@@ -8,7 +8,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 
 test('homepage loads the dedicated campus layout data before app logic', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     assert.match(html, /campus-map-data\.js\?v=7"><\/script>\s*<script src="submission-config\.js/);
 });
 
@@ -72,7 +72,7 @@ test('the desktop map keeps a square viewport beside a persistent location panel
 });
 
 test('the map shows one selected-location photo as a floating overlay', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     const app = read('app.js');
     const styles = read('styles.css');
 
@@ -146,7 +146,7 @@ test('map renderer consumes layout anchors instead of arbitrary location coordin
 });
 
 test('map markup keeps the location list and persistent detail panel beside the viewport', () => {
-    const html = read('index.html');
+    const html = read('archive-2026.html');
     assert.match(html, /class="[^"]*\bcampus-map-tool\b[^"]*"/);
     assert.doesNotMatch(html, /id="map-reset-btn"/);
     assert.doesNotMatch(html, /id="map-exhibition-btn"/);
@@ -164,7 +164,7 @@ test('map markup keeps the location list and persistent detail panel beside the 
 
 test('the exhibition location uses the official multi-dimensional facility name', () => {
     const app = read('app.js');
-    const html = read('index.html');
+    const html = read('archive-2026.html');
 
     assert.match(app, /"bldg-8": \{[\s\S]*?多次元设计实验栋/);
     assert.match(app, /"bldg-8": \{[\s\S]*?多次元デザイン実験棟/);
