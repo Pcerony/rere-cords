@@ -4,6 +4,21 @@ import test from 'node:test';
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
+test('activity wall photos declare intrinsic dimensions for uncropped mobile layout', () => {
+    const wall = read('index.html').match(/<div class="event-wall">([^]*?)<\/section>/)[1];
+    const images = [...wall.matchAll(/<img\b[^>]+>/g)];
+    assert.equal(images.length, 8);
+    for (const [image] of images) assert.match(image, /width="\d+" height="\d+"/);
+    assert.match(read('recap.css'), /\.event-wall \.wall-item img\s*\{[^}]*object-fit:\s*contain/);
+});
+
+test('the concept follows the works wall and the final illustration alternates sides', () => {
+    const html = read('index.html');
+    assert.match(html, /photo-wall-section[^]*?<\/section>\s*<section[^>]+aria-labelledby="concept-heading"[^]*?<\/section>\s*<section[^>]+aria-labelledby="recap-heading"/);
+    assert.match(html, /split-grid--media-left">\s*<img[^>]+concept-wide[^>]+>\s*<div>\s*<h2 id="concept-heading"/);
+    assert.match(html, /split-grid--media-right">\s*<div class="next-body">[^]*?<\/div>\s*<img[^>]+timeline-exhibition/);
+});
+
 test('root is a closed exhibition recap with a tentative next exhibition', () => {
     const html = read('index.html');
     assert.match(html, /2026\.11\.23.*2026\.11\.25/);

@@ -793,6 +793,28 @@ h2 {
 }
 
 /* Responsive */
+@media (max-width: 48rem) {
+    .event-wall {
+        display: block;
+        column-count: 2;
+        column-gap: 0.65rem;
+    }
+
+    .event-wall .wall-item {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0 0 0.65rem;
+        break-inside: avoid;
+    }
+
+    .event-wall .wall-item img {
+        height: auto;
+        object-fit: contain;
+        transform: none;
+    }
+}
+
 @media (max-width: 56rem) {
     .wall-thanks {
     font-family: var(--font-mono);
