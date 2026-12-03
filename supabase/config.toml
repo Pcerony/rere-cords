@@ -1,2 +1,5 @@
 [functions.event-registration]
 verify_jwt = false
+
+[functions.phase2-submission]
+verify_jwt = false

@@ -57,7 +57,7 @@ a:hover {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    transition: transform 0.28s ease, background 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.28s ease;
 }
 
 .site-header.is-hidden {
@@ -65,7 +65,7 @@ a:hover {
 }
 
 .site-header.is-scrolled {
-    background: rgba(245, 244, 240, 0.92);
+    background: var(--bg-paper);
     border-bottom-color: var(--border);
 }
 
@@ -317,6 +317,11 @@ a:hover {
     background: #a9472a;
     border-color: #a9472a;
     color: #ffffff;
+}
+
+.hero-archive-btn--secondary {
+    background: transparent;
+    border-color: currentColor;
 }
 
 .hero-dates {

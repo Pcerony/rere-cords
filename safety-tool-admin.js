@@ -1,5 +1,6 @@
 import { createRegistrationAdmin } from './event-registration-admin.js?v=2';
-import { getProjectAdminAccess, resolveAdminTab } from './project-admin-core.js?v=1';
+import { getProjectAdminAccess, resolveAdminTab } from './project-admin-core.js?v=2';
+import { createPhase2Admin } from './phase2-admin.js';
 
 const EQUIPMENT_NAMES = Object.freeze({
     cutter: '小刀',
@@ -32,6 +33,7 @@ const STATUS_ACTIONS = Object.freeze({
 const ADMIN_COPY = Object.freeze({
     zh: Object.freeze({
         workspace_title: '项目后台管理', equipment_tab: '安全用具预约', registrations_tab: '作品报名',
+        phase2_tab: '二期投稿箱',
         page_title: '安全道具预约管理', internal: '内部管理', page_intro: '先实地放置道具；检查电脑默认邮件应用的发件账户，再打开日英草稿并手动发送。完成后回到这里确认「已放置并已通知」。',
         language: '语言', login_heading: '管理员登录', email: '邮箱', password: '密码', login: '登录', reservations: '预约记录', status: '状态',
         all_statuses: '全部状态', status_pending: '待处理', status_ready: '已放置并已通知', status_cancelled: '已取消', status_returned: '已归还',
@@ -48,6 +50,7 @@ const ADMIN_COPY = Object.freeze({
     }),
     en: Object.freeze({
         workspace_title: 'Project Administration', equipment_tab: 'Safety Tool Reservations', registrations_tab: 'Work Registrations',
+        phase2_tab: 'Phase 2 Box',
         page_title: 'Safety Tool Reservations', internal: 'Admin', page_intro: 'Place the tools in person first. Check the sender account in your default email app, then open and send the Japanese / English draft. Return here afterward to confirm that the tools are placed and the participant has been notified.',
         language: 'Language', login_heading: 'Administrator sign in', email: 'Email', password: 'Password', login: 'Sign in', reservations: 'Reservations', status: 'Status',
         all_statuses: 'All statuses', status_pending: 'Pending', status_ready: 'Placed and notified', status_cancelled: 'Cancelled', status_returned: 'Returned',
@@ -166,6 +169,11 @@ function initializeAdminPage() {
     const registrationsTab = document.getElementById('registrations-tab');
     const registrationDashboard = document.getElementById('registration-admin-dashboard');
     const registrationAdmin = createRegistrationAdmin(client);
+    const phase2Tab = document.getElementById('phase2-tab');
+    const phase2Dashboard = document.getElementById('phase2-admin-dashboard');
+    const phase2Admin = createPhase2Admin(client);
+    const tabs = [[equipmentTab, 'equipment'], [registrationsTab, 'registrations'], [phase2Tab, 'phase2']];
+    const canUseTab = (name) => name === 'phase2' ? access.registrations : access[name];
     let access = { equipment: false, registrations: false };
     let generation = 0;
     let activeTab = null;
@@ -202,6 +210,7 @@ function initializeAdminPage() {
             }
         }
         languageSelect.value = locale;
+        phase2Admin.setLocale(locale);
         renderReservations();
     }
 
@@ -307,8 +316,9 @@ function initializeAdminPage() {
         activeTab = resolveAdminTab(requested, access);
         dashboard.hidden = activeTab !== 'equipment';
         registrationDashboard.hidden = activeTab !== 'registrations';
-        for (const [tab, name] of [[equipmentTab, 'equipment'], [registrationsTab, 'registrations']]) {
-            tab.disabled = !access[name];
+        phase2Dashboard.hidden = activeTab !== 'phase2';
+        for (const [tab, name] of tabs) {
+            tab.disabled = !canUseTab(name);
             tab.setAttribute('aria-selected', String(activeTab === name));
             tab.tabIndex = activeTab === name ? 0 : -1;
             if (focus && activeTab === name) tab.focus();
@@ -316,6 +326,7 @@ function initializeAdminPage() {
         if (activeTab) history.replaceState(null, '', `${location.pathname}${location.search}#${activeTab}`);
         if (activeTab === 'equipment') loadReservations();
         if (activeTab === 'registrations') registrationAdmin.load();
+        if (activeTab === 'phase2') phase2Admin.load();
     }
 
     async function enterDashboard(session) {
@@ -326,6 +337,7 @@ function initializeAdminPage() {
         workspace.hidden = true;
         dashboard.hidden = true;
         registrationAdmin.clear();
+        phase2Admin.clear();
         reservations = [];
         list.replaceChildren();
         dashboardMessage.textContent = '';
@@ -355,20 +367,26 @@ function initializeAdminPage() {
         loginSection.hidden = true;
         workspace.hidden = false;
         registrationAdmin.setAuthorized(access.registrations);
+        phase2Admin.setAuthorized(access.registrations);
         selectTab(location.hash.slice(1));
         refreshTimer = window.setInterval(() => {
             if (activeTab === 'equipment') loadReservations();
         }, 30000);
     }
 
-    equipmentTab.addEventListener('click', () => selectTab('equipment'));
-    registrationsTab.addEventListener('click', () => selectTab('registrations'));
-    for (const tab of [equipmentTab, registrationsTab]) tab.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const requested = event.key === 'Home' ? 'equipment' : event.key === 'End' ? 'registrations' : activeTab === 'equipment' ? 'registrations' : 'equipment';
-        selectTab(requested, true);
-    });
+    for (const [tab, name] of tabs) {
+        tab.addEventListener('click', () => selectTab(name));
+        tab.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            const available = tabs.map(([, key]) => key).filter(canUseTab);
+            if (!available.length) return;
+            event.preventDefault();
+            const index = available.indexOf(activeTab);
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? available.length - 1
+                : (index + available.length + (event.key === 'ArrowLeft' ? -1 : 1)) % available.length;
+            selectTab(available[next], true);
+        });
+    }
 
     async function updateStatus(reservation, status, button) {
         if (!access.equipment) return;
@@ -423,11 +441,18 @@ function initializeAdminPage() {
     });
 
     document.getElementById('admin-sign-out').addEventListener('click', async () => {
+        const current = generation;
+        phase2Admin.clear();
         try {
             const { error } = await client.auth.signOut();
             if (error) throw error;
             await enterDashboard(null);
-        } catch { setMessage(workspaceMessage, 'sign_out_error', 'error'); }
+        } catch {
+            if (current !== generation) return;
+            phase2Admin.setAuthorized(access.registrations);
+            if (activeTab === 'phase2') selectTab('phase2');
+            setMessage(workspaceMessage, 'sign_out_error', 'error');
+        }
     });
 
     document.getElementById('admin-refresh').addEventListener('click', loadReservations);

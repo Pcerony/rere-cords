@@ -19,6 +19,7 @@ jobs:
       SUPABASE_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
       SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_PUBLISHABLE_KEY }}
       REGISTRATION_ENABLED: ${{ vars.REGISTRATION_ENABLED }}
+      PHASE2_ENABLED: ${{ vars.PHASE2_ENABLED }}
       TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
     steps:
       - name: Check out repository
@@ -88,6 +89,8 @@ jobs:
           printf 'window.RERE_CORDS_RESERVATION_CONFIG = %s;\n' "$config" > _site/safety-tool-reservation-config.js
           registration_config="$(jq -n --arg enabled "$REGISTRATION_ENABLED" --arg siteKey "$TURNSTILE_SITE_KEY" '{enabled: ($enabled == "true" and ($siteKey | length) > 0), turnstileSiteKey: $siteKey}')"
           printf 'window.RERE_CORDS_REGISTRATION_CONFIG = %s;\n' "$registration_config" > _site/event-registration-config.js
+          phase2_config="$(jq -n --arg enabled "$PHASE2_ENABLED" --arg siteKey "$TURNSTILE_SITE_KEY" '{enabled: ($enabled == "true" and ($siteKey | length) > 0), turnstileSiteKey: $siteKey}')"
+          printf 'window.RERE_CORDS_PHASE2_CONFIG = %s;\n' "$phase2_config" > _site/phase2-config.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

@@ -19,13 +19,14 @@ test('the concept follows the works wall and the final illustration alternates s
     assert.match(html, /split-grid--media-right">\s*<div class="next-body">[^]*?<\/div>\s*<img[^>]+timeline-exhibition/);
 });
 
-test('root is a closed exhibition recap with a tentative next exhibition', () => {
+test('root preserves the exhibition recap and links to the Phase 2 open call', () => {
     const html = read('index.html');
     assert.match(html, /2026\.11\.23.*2026\.11\.25/);
-    assert.match(html, /2027年上半期/);
-    assert.match(html, /1号館2階/);
-    assert.match(html, /RERE-CORDSサロン/);
-    assert.match(html, /第2期の作品募集はまだ始まっていません/);
+    assert.match(html, /2027年初頭/);
+    assert.match(html, /1号館展示エリア/);
+    assert.match(html, /第1回 RERE-CORDS サロン/);
+    assert.match(html, /href="phase2.html"/);
+    assert.doesNotMatch(html, /第2期の作品募集はまだ始まっていません/);
     assert.doesNotMatch(html, /href="[^"]*(registration|reservation|submission)/);
     assert.match(html, /href="archive-2026.html"/);
     assert.match(html, /src="assets\/exhibition-day2-b5\.jpg"/);

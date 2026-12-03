@@ -10,6 +10,7 @@ export async function getProjectAdminAccess(client) {
 }
 
 export function resolveAdminTab(requested, access) {
+    if (requested === 'phase2' && access.registrations) return 'phase2';
     if (requested === 'registrations' && access.registrations) return 'registrations';
     if (access.equipment) return 'equipment';
     return access.registrations ? 'registrations' : null;

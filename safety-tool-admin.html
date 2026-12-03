@@ -47,6 +47,7 @@
                 <div class="admin-tabs" role="tablist" aria-label="管理 / Management">
                     <button id="equipment-tab" type="button" role="tab" aria-controls="admin-dashboard" aria-selected="true" data-admin-copy="equipment_tab">安全用具预约</button>
                     <button id="registrations-tab" type="button" role="tab" aria-controls="registration-admin-dashboard" aria-selected="false" tabindex="-1" data-admin-copy="registrations_tab">作品报名</button>
+                    <button id="phase2-tab" type="button" role="tab" aria-controls="phase2-admin-dashboard" aria-selected="false" tabindex="-1" data-admin-copy="phase2_tab">二期投稿箱</button>
                 </div>
                 <button id="admin-sign-out" class="admin-button admin-button-secondary" type="button" data-admin-copy="sign_out">退出登录</button>
             </div>
@@ -77,12 +78,27 @@
             <div id="registration-records"></div>
             <div class="admin-toolbar"><button id="registration-prev" class="admin-button admin-button-secondary" type="button">上一页</button><span id="registration-page"></span><button id="registration-next" class="admin-button admin-button-secondary" type="button">下一页</button></div>
         </section>
+        <section id="phase2-admin-dashboard" role="tabpanel" aria-labelledby="phase2-tab" hidden>
+            <h2 data-admin-copy="phase2_tab">二期投稿箱</h2>
+            <div class="admin-toolbar">
+                <label for="phase2-filter">审核状态</label>
+                <select id="phase2-filter"><option value="all">全部</option><option value="pending">待审核</option><option value="reviewed">已审核</option></select>
+                <button id="phase2-refresh" class="admin-button admin-button-secondary" type="button">刷新</button>
+            </div>
+            <p id="phase2-admin-message" class="admin-message" role="status"></p>
+            <div id="phase2-records"></div>
+            <div class="admin-toolbar">
+                <button id="phase2-prev" class="admin-button admin-button-secondary" type="button" disabled>上一页</button>
+                <span id="phase2-page"></span>
+                <button id="phase2-next" class="admin-button admin-button-secondary" type="button" disabled>下一页</button>
+            </div>
+        </section>
         </div>
         <a class="admin-back" href="index.html#safety" data-admin-copy="back">返回网站</a>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" defer></script>
     <script src="safety-tool-reservation-config.js?v=1" defer></script>
-    <script type="module" src="safety-tool-admin.js?v=4"></script>
+    <script type="module" src="safety-tool-admin.js?v=5"></script>
 </body>
 </html>

@@ -400,3 +400,7 @@
         flex: 1 1 100%;
     }
 }
+.phase2-record-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
